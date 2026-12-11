@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+dist/
+.reference/
+.DS_Store
+Clinic26_17_doctors/
+clinic26-website-review (1).pdf

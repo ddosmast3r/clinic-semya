@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Clean-param: q&category /czeny/
+Clean-param: q&direction /specialisty/
+
+Sitemap: https://clinic26.ru/sitemap.xml

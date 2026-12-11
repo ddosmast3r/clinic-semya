@@ -1,0 +1,73 @@
+server {
+    listen 80;
+    server_name clinic26.ru www.clinic26.ru;
+    return 301 https://clinic26.ru$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name www.clinic26.ru;
+
+    ssl_certificate /etc/letsencrypt/live/clinic26.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/clinic26.ru/privkey.pem;
+
+    return 301 https://clinic26.ru$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name clinic26.ru;
+
+    root /var/www/clinic26.ru/dist;
+    index index.html;
+
+    ssl_certificate /etc/letsencrypt/live/clinic26.ru/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/clinic26.ru/privkey.pem;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json application/xml image/svg+xml;
+
+    error_page 404 /404.html;
+    location = /404.html {
+        internal;
+    }
+
+    location = /index.html {
+        return 301 /;
+    }
+    location ~ ^(.+)/index\.html$ {
+        return 301 $1/;
+    }
+    location = /sitemap_index.xml {
+        return 301 /sitemap.xml;
+    }
+    location ~ ^/(?:post|page|service|category|post_tag|author)-sitemap\.xml$ {
+        return 301 /sitemap.xml;
+    }
+    location = /отзывы/ {
+        return 301 /otzyvy/;
+    }
+    location = /category/speczialisty/ {
+        return 301 /specialisty/;
+    }
+    location ~ ^/(?:tag|category|author|speczialisty)/ {
+        return 301 /specialisty/;
+    }
+
+    location ~* \.(?:css|js|svg|png|jpe?g|webp|woff2?)$ {
+        try_files $uri =404;
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

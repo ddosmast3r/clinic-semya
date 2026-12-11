@@ -1,0 +1,17 @@
+{
+  "name": "clinic-semya",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сайт медицинского центра «Семья» на Next.js",
+  "scripts": {
+    "dev": "next dev -p 5173",
+    "build": "next build && node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist 4173"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
